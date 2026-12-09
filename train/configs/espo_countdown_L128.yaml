@@ -1,0 +1,70 @@
+# TSD training config: espo_countdown_L128
+# Launch: bash train.sh configs/espo_countdown_L128.yaml
+
+# Model / LoRA
+model_path: checkpoints/base_models/espo_countdown_llada
+use_peft: true
+torch_dtype: bfloat16
+load_in_4bit: false
+attn_implementation: flash_attention_2
+lora_r: 64
+lora_alpha: 32
+lora_dropout: 0.05
+peft_task_type: CAUSAL_LM
+
+# Data
+dataset: countdown
+seed: 42
+max_prompt_length: 200
+max_completion_length: 128
+
+# Optimization
+bf16: true
+learning_rate: 3e-6
+lr_scheduler_type: constant_with_warmup
+warmup_ratio: 0.0001
+adam_beta1: 0.9
+adam_beta2: 0.99
+weight_decay: 0.1
+max_grad_norm: 0.2
+num_train_epochs: 1
+max_steps: 4000
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_iterations: 4
+beta: 0.0
+epsilon: 0.5
+sync_ref_model: false
+use_vllm: false
+
+# Logging / checkpointing
+logging_steps: 1
+save_steps: 500
+save_strategy: steps
+save_total_limit: 10
+resume_from_checkpoint: false
+
+# Rollout generation (Fast-dLLM confidence-threshold decoding)
+num_generations: 4
+generation_batch_size: 8
+block_length: 32
+diffusion_steps: 128
+remasking: fast_dllm
+sd_train_threshold: 0.9
+random_masking: true
+p_mask_prompt: 0.15
+
+# Temporal self-distillation objective
+sd_robust_correctness: false
+sd_top_k_cache: 32
+sd_lambda: 1.0
+sd_use_mc: true
+sd_raw_rewards: true
+sd_teacher_reg: none
+sd_teacher_mix: 0.05
+sd_divergence: jsd
+sd_jsd_beta: 0.5

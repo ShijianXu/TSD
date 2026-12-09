@@ -1,0 +1,30 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/
+
+# training artifacts
+checkpoints/
+wandb/
+*.pt
+*.bin
+*.safetensors
+
+# eval outputs
+eval_results/
+latency_results/
+calib_results/
+*_aggregated_results.json
+
+# cluster logs
+*.out
+*.err
+
+# local Claude Code notes (internal)
+CLAUDE.local.md
